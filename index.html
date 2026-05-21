@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="موقع احترافي باسم كريم محمد غنيم لاختيار مصنع، ترتيب الماكينات، حساب المساحات، Line of Balance، المنحنيات والفلو شارت." />
+  <title>كريم محمد غنيم | Factory Layout & Line of Balance</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-orbit"><span></span><span></span><span></span></div>
+    <p>جاري تجهيز نظام تخطيط المصنع...</p>
+  </div>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container">
+      <a class="brand" href="#home" aria-label="الرئيسية">
+        <span class="brand-mark">ك</span>
+        <span>
+          <strong>كريم محمد غنيم</strong>
+          <small>Industrial Engineering System</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#planner">اختيار المصنع</a></li>
+        <li><a href="#results">الحسابات</a></li>
+        <li><a href="#curves">المنحنيات</a></li>
+        <li><a href="#flow">الفلو شارت</a></li>
+        <li><a href="#explain">شرح المشروع</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">منصة تخطيط وتحليل للهندسة الصناعية</span>
+          <h1>تخطيط المصنع وتحليل <span>Line of Balance</span> في تقرير واحد</h1>
+          <p>
+            اختر نوع المصنع وترتيب الماكينات، ثم راجع المساحة المطلوبة وقدرة الخط وعنق الزجاجة
+            من خلال رسوم تخطيطية ومنحنيات جاهزة للعرض والمناقشة.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#planner">ابدأ التحليل</a>
+            <a class="btn secondary" href="#results">عرض النتائج</a>
+          </div>
+          <div class="hero-highlights" aria-label="مخرجات النظام">
+            <span>حساب المساحة</span>
+            <span>عنق الزجاجة</span>
+            <span>مخطط الحركة</span>
+          </div>
+        </div>
+
+        <aside class="hero-dashboard reveal">
+          <div class="dashboard-head">
+            <span>إعداد المشروع</span>
+            <strong>كريم محمد غنيم</strong>
+          </div>
+          <div class="hero-metric big">
+            <span>نطاق التحليل</span>
+            <strong>Factory Layout + LOB</strong>
+          </div>
+          <div class="dashboard-flow" aria-hidden="true">
+            <span>Raw</span>
+            <i></i>
+            <span>Layout</span>
+            <i></i>
+            <span>Report</span>
+          </div>
+          <div class="mini-cards">
+            <div><b>L / U</b><span>بدائل الترتيب</span></div>
+            <div><b>Area</b><span>المساحة والخلوص</span></div>
+            <div><b>LOB</b><span>قدرة الخط</span></div>
+            <div><b>Flow</b><span>مسار التشغيل</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="quick-stats">
+      <div class="container stats-grid reveal">
+        <div class="stat-card"><span>نوع المصنع</span><strong id="statFactory">مصنع أكياس بلاستيك</strong></div>
+        <div class="stat-card"><span>ترتيب الماكينات</span><strong id="statLayout">U-Shape</strong></div>
+        <div class="stat-card"><span>المساحة الكلية</span><strong id="statArea">--</strong></div>
+        <div class="stat-card"><span>قدرة الخط</span><strong id="statCapacity">--</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="planner">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow dark">اختيار المصنع وترتيب الماكينات</span>
+          <h2>أدخل بيانات المصنع والماكينات</h2>
+          <p>ابدأ من مثال جاهز، ثم عدل الأبعاد والطلب وزمن التشغيل حسب بيانات الحالة المطلوبة.</p>
+        </div>
+
+        <div class="planner-layout">
+          <div class="form-panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>بيانات المصنع</h3>
+                <p>حدد نوع المصنع وطريقة ترتيب الماكينات.</p>
+              </div>
+              <button class="btn ghost small" type="button" id="resetPreset">استرجاع المثال</button>
+            </div>
+
+            <div class="input-grid">
+              <label>
+                اسم المشروع
+                <input id="projectName" type="text" value="تصميم مصنع وتحليل Line of Balance" />
+              </label>
+              <label>
+                نوع المصنع
+                <select id="factoryType">
+                  <option value="plastic">مصنع أكياس بلاستيك</option>
+                  <option value="steel">مصنع تشكيل حديد</option>
+                  <option value="ceramic">مصنع منتج سيراميك</option>
+                  <option value="packaging">مصنع تعبئة وتغليف</option>
+                </select>
+              </label>
+              <label>
+                طريقة ترتيب الماكينات
+                <select id="layoutType">
+                  <option value="u">U-Shape Layout</option>
+                  <option value="l">L-Shape Layout</option>
+                  <option value="line">Straight Line Layout</option>
+                  <option value="cell">Cellular Layout</option>
+                </select>
+              </label>
+              <label>
+                عدد وحدات أمر الإنتاج
+                <input id="orderUnits" type="number" min="1" step="1" value="120" />
+              </label>
+              <label>
+                الطلب المستهدف / يوم
+                <input id="dailyDemand" type="number" min="1" step="1" value="60" />
+              </label>
+              <label>
+                ساعات الوردية
+                <input id="shiftHours" type="number" min="1" step="0.5" value="8" />
+              </label>
+              <label>
+                خلوص حول كل ماكينة بالمتر
+                <input id="clearance" type="number" min="0" step="0.1" value="0.8" />
+              </label>
+              <label>
+                نسبة الممرات %
+                <input id="aislePercent" type="number" min="0" step="1" value="20" />
+              </label>
+              <label>
+                نسبة مخزن وخدمات %
+                <input id="storagePercent" type="number" min="0" step="1" value="15" />
+              </label>
+            </div>
+
+            <div class="formula-box">
+              <strong>القوانين المستخدمة</strong>
+              <p>مساحة خانة الماكينة = (الطول + 2 × الخلوص) × (العرض + 2 × الخلوص) × العدد</p>
+              <p>قدرة العملية = عدد الماكينات × دقائق الوردية ÷ زمن تشغيل الوحدة</p>
+              <p>المساحة الكلية = مجموع الخانات × معامل الترتيب × الممرات والمخازن</p>
+            </div>
+          </div>
+
+          <div class="form-panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>جدول الماكينات</h3>
+                <p>رتب العمليات بنفس تسلسل حركة المنتج داخل الخط.</p>
+              </div>
+              <button class="btn primary small" type="button" id="addMachine">+ إضافة ماكينة</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="input-table">
+                <thead>
+                  <tr>
+                    <th>الماكينة / العملية</th>
+                    <th>الطول م</th>
+                    <th>العرض م</th>
+                    <th>العدد</th>
+                    <th>زمن الوحدة دقيقة</th>
+                    <th>حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="machinesBody"></tbody>
+              </table>
+            </div>
+
+            <div class="actions-row">
+              <button class="btn primary" type="button" id="calculateBtn">احسب واطلع الرسومات</button>
+              <button class="btn secondary dark" type="button" id="printReport">طباعة التقرير</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-bg" id="results">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow dark">نتائج الحسابات</span>
+          <h2 id="reportTitle">تصميم مصنع وتحليل Line of Balance</h2>
+          <p id="factoryDescription">تحليل مساحة المصنع وقدرة خط الإنتاج حسب البيانات المدخلة.</p>
+        </div>
+
+        <div class="summary-grid reveal">
+          <div class="summary-card"><span>المساحة الكلية المتوقعة</span><strong id="totalArea">--</strong></div>
+          <div class="summary-card"><span>متوسط مساحة خانة الماكينة</span><strong id="avgCellArea">--</strong></div>
+          <div class="summary-card"><span>قدرة الخط اليومية</span><strong id="lineCapacity">--</strong></div>
+          <div class="summary-card"><span>عنق الزجاجة</span><strong id="bottleneck">--</strong></div>
+          <div class="summary-card"><span>مدة أمر الإنتاج</span><strong id="projectDuration">--</strong></div>
+          <div class="summary-card"><span>حالة الخطة</span><strong id="planStatus">--</strong></div>
+        </div>
+
+        <div class="note-box reveal" id="recommendationBox">اضغط احسب لعرض التوصيات.</div>
+
+        <div class="table-card reveal">
+          <div class="card-heading">
+            <h3>تفاصيل مساحة كل خانة وقدرة كل ماكينة</h3>
+            <p>يعرض الجدول أثر كل عملية على المساحة والطاقة الإنتاجية المطلوبة.</p>
+          </div>
+          <div class="scroll-table">
+            <table class="result-table">
+              <thead>
+                <tr>
+                  <th>الترتيب</th>
+                  <th>الماكينة</th>
+                  <th>مساحة الماكينات</th>
+                  <th>مساحة الخانة بالخلوص</th>
+                  <th>قدرة العملية / يوم</th>
+                  <th>العدد المطلوب لتحقيق الطلب</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="resultBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="curves">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow dark">المنحنيات والرسومات</span>
+          <h2>منحنيات الإنتاج والمساحة و Line of Balance</h2>
+          <p>تتحدث الرسومات تلقائيا عند تغيير المصنع أو ترتيب الماكينات أو بيانات التشغيل.</p>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card reveal">
+            <div class="chart-title">
+              <h3>منحنى الإنتاج الفعلي مقابل المطلوب</h3>
+              <p>يقارن معدل الإنجاز الفعلي بالمعدل المطلوب لإنهاء أمر الإنتاج.</p>
+            </div>
+            <svg id="productionCurve" viewBox="0 0 920 430" role="img" aria-label="منحنى الإنتاج"></svg>
+          </article>
+
+          <article class="chart-card reveal">
+            <div class="chart-title">
+              <h3>منحنى / أعمدة مساحة كل خانة</h3>
+              <p>يوضح أكبر الماكينات استهلاكًا للمساحة داخل المصنع.</p>
+            </div>
+            <svg id="areaCurve" viewBox="0 0 920 430" role="img" aria-label="منحنى المساحات"></svg>
+          </article>
+
+          <article class="chart-card reveal full-chart">
+            <div class="chart-title">
+              <h3>Line of Balance Curve</h3>
+              <p>يوضح بداية كل عملية عبر وحدات الإنتاج ومقارنتها بالمعدل المطلوب.</p>
+            </div>
+            <svg id="lobCurve" viewBox="0 0 980 470" role="img" aria-label="Line of Balance"></svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-bg" id="flow">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow dark">Layout & Flow Chart</span>
+          <h2>رسم ترتيب الماكينات والفلو شارت</h2>
+          <p>يعرض هذا الجزء شكل الترتيب ومسار انتقال المنتج بين العمليات.</p>
+        </div>
+
+        <div class="flow-grid">
+          <article class="diagram-card reveal">
+            <div class="chart-title">
+              <h3>Factory Layout Diagram</h3>
+              <p id="layoutHint">رسم تخطيطي لطريقة ترتيب الماكينات داخل المساحة.</p>
+            </div>
+            <svg id="layoutDiagram" viewBox="0 0 980 520" role="img" aria-label="رسم ترتيب الماكينات"></svg>
+          </article>
+
+          <article class="diagram-card reveal">
+            <div class="chart-title">
+              <h3>Production Flow Chart</h3>
+              <p>يوضح تسلسل العمليات من دخول الخامة حتى خروج المنتج النهائي.</p>
+            </div>
+            <svg id="flowChart" viewBox="0 0 980 520" role="img" aria-label="فلو شارت الإنتاج"></svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explain">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow dark">تسلسل العرض</span>
+          <h2>كيف تشرح منطق المشروع؟</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal"><span>01</span><div><h3>اختيار المصنع</h3><p>أولا أحدد نوع المصنع ليظهر مثال مناسب للماكينات وتسلسل العمليات.</p></div></div>
+          <div class="timeline-item reveal"><span>02</span><div><h3>اختيار Layout</h3><p>أقارن بين L و U و Line و Cell حسب المساحة وسهولة حركة المنتج.</p></div></div>
+          <div class="timeline-item reveal"><span>03</span><div><h3>حساب المساحة</h3><p>الموقع يحسب مساحة كل خانة ماكينة بالخلوص، ثم يضيف الممرات والمخازن للمساحة الكلية.</p></div></div>
+          <div class="timeline-item reveal"><span>04</span><div><h3>تحليل Line of Balance</h3><p>أقارن قدرة أبطأ عملية بالطلب اليومي وأحدد هل الخطة آمنة أو تحتاج زيادة ماكينات.</p></div></div>
+          <div class="timeline-item reveal"><span>05</span><div><h3>عرض المنحنيات والفلو</h3><p>أستخدم الرسومات لتوضيح الإنتاج المطلوب، الإنتاج الفعلي، مساحة الخانات، وترتيب الماكينات.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 - كريم محمد غنيم | Factory Layout & Line of Balance</p>
+      <a href="#top">الرجوع للأعلى ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
